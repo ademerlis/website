@@ -798,3 +798,64 @@ img.pub-thumb.pub-wide,
     height: 70vh;
   }
 }
+
+/* ---------- Visualizations page ---------- */
+.page-viz {
+  .viz-meta {
+    color: $teal;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin: -0.4rem 0 0.6rem;
+    em { text-transform: none; }
+  }
+
+  .viz-zoom-wrap {
+    border: 1px solid rgba($navy, 0.12);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba($navy, 0.08);
+  }
+
+  .viz-zoom {
+    width: 100%;
+    aspect-ratio: 5000 / 3236;
+    background: #fff;
+    cursor: grab;
+  }
+
+  .viz-reset {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    background: #fff;
+    color: #333;
+    font-size: 0.85rem;
+  }
+
+  .viz-hint {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    margin-top: 0.6rem;
+    font-size: 0.85rem;
+    color: #5a6878;
+  }
+
+  img.viz-image {
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba($navy, 0.08);
+  }
+
+  .viz-cite {
+    margin: 1rem 0 3rem;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: #5a6878;
+  }
+}

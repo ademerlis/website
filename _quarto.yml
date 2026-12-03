@@ -6,6 +6,7 @@ project:
     - assets/bg.jpg
     - assets/2026_DeMerlis_CV.pdf
     - assets/video/
+    - assets/viz/
 
 website:
   title: "Allyson DeMerlis, PhD"
@@ -24,6 +25,8 @@ website:
             text: "Coral growth, disease, and reproduction"
       - href: publications.qmd
         text: Publications
+      - href: visualizations.qmd
+        text: Visualizations
       - href: press.qmd
         text: Press
       - href: talks.qmd

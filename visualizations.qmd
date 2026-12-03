@@ -1,0 +1,92 @@
+---
+title: "Data Visualization & Illustration"
+subtitle: "Infographics and scientific illustrations"
+lightbox: true
+body-classes: page-viz
+---
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+## In Hot Water: Understanding the Coral Bleaching Phenomenon
+
+::: {.viz-meta}
+Infographic · class project · 2020
+:::
+
+A tabloid-size infographic I designed for a class project, visualizing a review of 255 coral heat-stress studies: where the corals were collected, how the number of experiments has grown since 1992, how long the experiments ran, which coral health metrics were measured, and which coral genera were studied.
+
+::: {.column-page}
+::: {.viz-zoom-wrap}
+<div id="viz-tabloid" class="viz-zoom" role="img" aria-label="Infographic titled In Hot Water: Understanding the Coral Bleaching Phenomenon, with a world map of study sites, a publication trend line, and bar charts of experiment metrics"></div>
+:::
+
+::: {.viz-hint}
+<i class="bi bi-zoom-in"></i> Use the + / − buttons, pinch, or click the image and scroll to zoom. Drag to move around.
+[<i class="bi bi-file-earmark-pdf"></i> Open the full PDF](assets/pubs/AllysonDeMerlis_tabloid.pdf){target="_blank"}
+:::
+:::
+
+::: {.viz-cite}
+Based on: McLachlan RH, Price JT, Solomon SL, Grottoli AG (2020) Thirty years of coral heat-stress experiments: a review of methods. *Coral Reefs* 39:885–902. [doi:10.1007/s00338-020-01931-9](https://doi.org/10.1007/s00338-020-01931-9)
+:::
+
+## Conceptual model of reef carbonate chemistry
+
+::: {.viz-meta}
+Scientific illustration · *Aquatic Geochemistry* · 2025
+:::
+
+I hand-illustrated Figure 2 for this paper. It shows how reef carbonate chemistry is driven by offshore (endmember) seawater chemistry, local hydrodynamics, and the metabolism of the benthic community, along with environmental drivers like light, temperature, salinity, nitrate and chlorophyll-a.
+
+::: {.column-page}
+![](assets/viz/hirsh2025-illustration.png){.viz-image fig-alt="Hand-drawn conceptual model of a reef: offshore endmember chemistry flows past benthic organisms to the reef, with light, temperature, salinity, nutrients and hydrodynamics labeled"}
+:::
+
+::: {.viz-cite}
+Hirsh HK, Oliver TA, Dobbelaere T, Palacio-Castro AM, Barkley HC, Webb AE, Hanert E, Enochs IC (2025) Statistical prediction of in situ coral reef carbonate dynamics using endmember chemistry, hydrodynamic models, and benthic composition. *Aquatic Geochemistry* 31. [doi:10.1007/s10498-025-09438-x](https://doi.org/10.1007/s10498-025-09438-x). Illustration credit: Allyson DeMerlis.
+:::
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var W = 5000, H = 3236;
+  var el = document.getElementById("viz-tabloid");
+  var map = L.map(el, {
+    crs: L.CRS.Simple,
+    minZoom: -4,
+    maxZoom: 1,
+    zoomSnap: 0.25,
+    zoomDelta: 0.5,
+    scrollWheelZoom: false,
+    attributionControl: false
+  });
+  var bounds = [[0, 0], [H, W]];
+  L.imageOverlay("assets/viz/demerlis2020-tabloid.jpg", bounds).addTo(map);
+
+  function setMin() {
+    map.invalidateSize();
+    map.setMinZoom(map.getBoundsZoom(bounds));
+  }
+  setMin();
+  map.fitBounds(bounds);
+  map.setMaxBounds(L.latLngBounds(bounds).pad(0.05));
+  window.addEventListener("resize", setMin);
+
+  // Reset button
+  var Reset = L.Control.extend({
+    options: { position: "topleft" },
+    onAdd: function () {
+      var b = L.DomUtil.create("a", "leaflet-bar viz-reset");
+      b.href = "#"; b.title = "Reset view"; b.setAttribute("role", "button");
+      b.innerHTML = '<i class="bi bi-arrows-angle-contract"></i>';
+      L.DomEvent.on(b, "click", function (e) { L.DomEvent.preventDefault(e); map.fitBounds(bounds); });
+      return b;
+    }
+  });
+  map.addControl(new Reset());
+
+  // Scroll-to-zoom only after clicking the image, so the page still scrolls normally
+  map.on("click", function () { map.scrollWheelZoom.enable(); });
+  el.addEventListener("mouseleave", function () { map.scrollWheelZoom.disable(); });
+});
+</script>
